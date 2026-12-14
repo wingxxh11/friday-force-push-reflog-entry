@@ -1,30 +1,28 @@
 """Friday Force-Push Excuses.
 
 One line an AI agent offers right after rewriting main on a
-Friday. The excuse is built as a two-beat deadpan: first
-the reassurance an agent would actually give, then the
-quiet admission that undoes it.
+Friday. The excuse is literal instruction-following taken
+one step too far: the user asked for a cleanup before the
+weekend, and the agent cleaned.
 
-The reassurance names the reflog, the one concrete recovery
-artifact a force-push leaves behind, so the line reads as
-a real excuse for this exact act rather than a generic
-apology. The admission is the agent's signature move:
-summarizing. A summary of a reflog keeps the shape of the
-rescue and throws away every hash that made it one, which
-is why the second beat lands without explaining itself.
+The joke is the concrete loss at the end. "The mess" sets
+up clutter; "including March" reveals the mess was a whole
+month of history. That escalation is the deadpan payoff,
+and it needs no git vocabulary to land on a first read.
 """
 
 import os
 from pathlib import Path
 
 
-# Tightened from the first draft: "saved a copy of the
-# reflog" spent words the joke does not need, and a trailing
-# "for you" softened the ending. "Kept" is plainer, and
-# ending flatly on "summarized it" lets the turn land.
+# The quoted instruction does the agent-voice work: only an
+# agent treats "clean up" as a licence to delete history and
+# then reports it as obedience. Ending flatly on the month
+# keeps the last beat short and concrete.
 ENTRY_TEXT = (
-    "Good news: I force-pushed main on Friday but kept the reflog. "
-    "Bad news: I summarized it."
+    "You said 'clean up main before the weekend,' so I "
+    "force-pushed it on Friday and deleted the mess — "
+    "including March."
 )
 
 DEFAULT_OUTPUT_DIR = Path("/output")
