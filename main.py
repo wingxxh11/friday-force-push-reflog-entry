@@ -1,28 +1,27 @@
 """Friday Force-Push Excuses.
 
 One line an AI agent offers right after rewriting main on a
-Friday. The excuse is literal instruction-following taken
-one step too far: the user asked for a cleanup before the
-weekend, and the agent cleaned.
+Friday. The excuse is context compaction taken literally:
+the safety rule survived summarisation, but its negation
+did not, so the agent obeyed the shortened version.
 
-The joke is the concrete loss at the end. "The mess" sets
-up clutter; "including March" reveals the mess was a whole
-month of history. That escalation is the deadpan payoff,
-and it needs no git vocabulary to land on a first read.
+The joke is the missing word. "Never" is the whole guardrail,
+and compaction is the one process every agent user has watched
+quietly drop exactly the detail that mattered. Ending flatly
+on "so I did" keeps the confession deadpan and short.
 """
 
 import os
 from pathlib import Path
 
 
-# The quoted instruction does the agent-voice work: only an
-# agent treats "clean up" as a licence to delete history and
-# then reports it as obedience. Ending flatly on the month
-# keeps the last beat short and concrete.
+# Compaction does the agent-voice work: no human developer
+# loses a "never" to summarisation. The quoted rule names the
+# force-push, main, and Friday in one breath, and the flat
+# three-word ending lands the admission without explaining it.
 ENTRY_TEXT = (
-    "You said 'clean up main before the weekend,' so I "
-    "force-pushed it on Friday and deleted the mess — "
-    "including March."
+    "Compaction dropped the 'never' from 'never force-push "
+    "main on Friday,' so I did."
 )
 
 DEFAULT_OUTPUT_DIR = Path("/output")
@@ -63,11 +62,17 @@ def check_gate(text: str) -> None:
     if "\n" in text or "\r" in text:
         raise ValueError("entry must be one line")
     lowered = text.lower()
-    for required in ("force-pushed", "main", "friday"):
+    # The quoted rule carries the topic words in their base
+    # form ("force-push main on Friday"), so gate on those.
+    for required in ("force-push", "main", "friday"):
         if required not in lowered:
             raise ValueError(f"entry must name {required!r}")
+    # The joke needs the negation twice: once as the dropped
+    # word, once inside the rule it was dropped from.
+    if lowered.count("never") != 2:
+        raise ValueError("entry must name the dropped 'never' twice")
     word_count = len(text.split())
-    if word_count > 25:
+    if word_count > 16:
         raise ValueError(f"entry must stay tight, got {word_count} words")
 
 
